@@ -1,16 +1,16 @@
 # Staff User Guide
 
-*Status: skeleton — complete once the interface is built. Section content and screenshots to be added against the real screens. Do not invent screens or steps.*
+*Status: skeleton - complete once the interface is built. Section content and screenshots to be added against the real screens. Do not invent screens or steps.*
 
 A one- to two-page guide for library staff on reading the dashboard. Plain language.
 
 ## 1. What this dashboard is for
 
-[Short paragraph: it shows where the library sits against the SLNSW multicultural benchmarks, and what our CALD programs are delivering. Two separate things — see below.]
+[Short paragraph: it shows where the library sits against the SLNSW multicultural benchmarks, and what our CALD programs are delivering. Two separate things - see below.]
 
 ## 2. The two parts, and why they are separate
 
-[Explain: the **benchmark** view is a considered self-assessment (a level 1–5 per area, with reasons). The **analytics** view is activity counts — how many programs, how many people. High attendance is good but is not a benchmark score. Add a screenshot of each, labelled.]
+[Explain: the **benchmark** view is a considered self-assessment (a level 1–5 per area, with reasons). The **analytics** view is activity counts - how many programs, how many people. High attendance is good but is not a benchmark score. Add a screenshot of each, labelled.]
 
 ## 3. Reading the benchmark view
 

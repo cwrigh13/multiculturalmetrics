@@ -6,7 +6,7 @@ Format: each entry is a version or date heading, followed by short bullet points
 
 ---
 
-## v0.1 — initial build — [TO VERIFY: date]
+## v0.1 - initial build - [TO VERIFY: date]
 
 ### Added
 - Benchmark self-assessment module (five SLNSW areas, levels 1–5, evidence notes).
@@ -25,7 +25,7 @@ Format: each entry is a version or date heading, followed by short bullet points
 <!--
 Template for future entries:
 
-## vX.Y — short title — YYYY-MM-DD
+## vX.Y - short title - YYYY-MM-DD
 ### Added
 -
 ### Changed

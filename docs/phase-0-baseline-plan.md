@@ -4,7 +4,7 @@
 
 The dashboard's success metrics 1 and 2 (PRD section 4) cannot be made fully SMART because no baseline exists. This plan defines what to measure, how, and over what period, so targets can be set on evidence rather than guessed. Run it before claiming any efficiency or transparency improvement.
 
-## Baseline A — current evaluation effort (unblocks success metric 1)
+## Baseline A - current evaluation effort (unblocks success metric 1)
 
 **What.** The time currently spent compiling one round of CALD service evaluation for reporting.
 
@@ -17,7 +17,7 @@ The dashboard's success metrics 1 and 2 (PRD section 4) cannot be made fully SMA
 
 **Note.** Measure presentation and compilation time only. The tool does not reduce data-collection effort, so collection time is recorded separately and excluded from the improvement claim.
 
-## Baseline B — stakeholder access to performance information (unblocks success metric 2)
+## Baseline B - stakeholder access to performance information (unblocks success metric 2)
 
 **What.** How stakeholders currently obtain a view of multicultural service performance.
 
@@ -27,7 +27,7 @@ The dashboard's success metrics 1 and 2 (PRD section 4) cannot be made fully SMA
 
 **Output.** Baseline: "current access is [e.g. on-request only, N times per year]." Post-launch measure: number of distinct stakeholders accessing the dashboard per quarter.
 
-## Baseline C — local figures (supports honest reporting, not a success metric)
+## Baseline C - local figures (supports honest reporting, not a success metric)
 
 Confirm and source the figures the PRD marks [TO VERIFY]:
 

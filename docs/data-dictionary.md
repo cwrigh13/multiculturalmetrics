@@ -36,7 +36,7 @@ Two CSV files are committed to the repository under `data/` and parsed client-si
 - Enum fields: trim whitespace; reject values outside the allowed set, naming the offending row.
 - Empty required field: reject the row with a clear message.
 
-## Community taxonomy — resolved
+## Community taxonomy - resolved
 
 **Basis: language spoken at home.** This aligns with the ABS Census category referenced by the SLNSW benchmarks and maps directly to LOTE collections.
 
@@ -54,6 +54,6 @@ The confirmed controlled values for `target_community` are:
 
 Each speaker community maps to exactly one label. Mandarin and Cantonese are listed separately as distinct languages; the prototype's overlapping `Chinese` and `Mandarin` labels are removed.
 
-Grounding (ABS Census 2021, via Georges River Council community profile): 53.2% of residents speak a language other than English. The most common are Mandarin (12.8%), Cantonese (9.4%), Nepali (5.7%), and Greek (5.2%). Arabic is the next significant community. [TO VERIFY: exact 2021 Arabic figure — tracked in Phase 0 Baseline Plan, Baseline C.]
+Grounding (ABS Census 2021, via Georges River Council community profile): 53.2% of residents speak a language other than English. The most common are Mandarin (12.8%), Cantonese (9.4%), Nepali (5.7%), and Greek (5.2%). Arabic is the next significant community. [TO VERIFY: exact 2021 Arabic figure - tracked in Phase 0 Baseline Plan, Baseline C.]
 
 Excluded labels: `Chinese`, `Indian`, and `Filipino` are ethnicity/nationality categories, not languages, and are not used. As of June 2026, no targeted programs run for Spanish, Vietnamese, Tagalog, or any Indian language, so none are added. A new value should be added only when targeted programming begins for that specific language community, named by its ABS language label.
