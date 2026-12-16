@@ -30,7 +30,7 @@ export const AREA_DESCRIPTIONS = {
 export const LEVEL_NAMES = { 1: 'Entry', 2: 'Improving', 3: 'Average', 4: 'Enhanced', 5: 'Exemplary' };
 
 export function levelText(level) {
-  return `Level ${level} of 5 — ${LEVEL_NAMES[level]}`;
+  return `Level ${level} of 5: ${LEVEL_NAMES[level]}`;
 }
 
 // ---------- Pure computation ----------
@@ -174,7 +174,7 @@ function historyTable(areaName, history) {
   for (const r of history) {
     tbody.append(el('tr', {},
       el('th', { scope: 'row', text: formatDate(r.assessment_date) }),
-      el('td', { text: `${r.level} — ${LEVEL_NAMES[r.level]}` }),
+      el('td', { text: `${r.level}: ${LEVEL_NAMES[r.level]}` }),
       el('td', { text: r.assessor })));
   }
   table.append(tbody);

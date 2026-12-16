@@ -1,11 +1,13 @@
 # Multicultural Metrics Dashboard
 
-*Status: complete (v0.1 draft, evolves with the build).*
+*Status: v0.1, working prototype. Not an official Georges River Council service.*
+
+Live site: https://cwrigh13.github.io/multiculturalmetrics/
 
 A static web tool for Georges River Libraries that does two separate things:
 
-1. **Benchmark self-assessment** — records the library's self-assessed maturity level (1–5) against the five areas of the *NSW Multicultural Library Service Benchmarks* (State Library of NSW, 2024), with an evidence note per area, and tracks change over time.
-2. **Program analytics** — presents descriptive activity data (attendance, new members, by community, suburb, and period) as a clearly labelled separate layer, not as a benchmark score.
+1. **Benchmark self-assessment**: records the library's self-assessed maturity level (1–5) against the five areas of the *NSW Multicultural Library Service Benchmarks* (State Library of NSW, 2024), with an evidence note per area, and tracks change over time.
+2. **Program analytics**: presents descriptive activity data (attendance, new members, by community, suburb, and period) as a clearly labelled separate layer, not as a benchmark score.
 
 The two are kept distinct by design. Activity volume is not a benchmark score.
 
@@ -36,7 +38,7 @@ then visit `http://localhost:8000`.
 
 ## Deployment
 
-GitHub Pages auto-deploys on commit to the published branch. There is no build step and no pipeline. Editing a CSV and committing it is sufficient; the page reflects the change on next load.
+Publish from the `main` branch: in Settings, Pages, choose "Deploy from a branch", branch `main`, folder `/ (root)`. GitHub Actions is not used. There is no build step. The old `gh-pages` branch holds an earlier 2025 version of the app and is not used. Editing a CSV and committing it is sufficient; the page reflects the change on next load.
 
 ## Backup
 
@@ -54,3 +56,11 @@ The Git repository and its commit history are the backup. There is no separate d
 ## Documents
 
 PRD, Benchmark Sources & Methodology, Data Dictionary, Data Update Runbook, Phase 0 Baseline Plan, Privacy Note, Accessibility Note, Staff User Guide, Stakeholder One-Pager, and this README. See the `/docs` folder.
+
+## Data
+
+`data/programs.csv` contains sample rows, each marked "SAMPLE". `data/benchmarks.csv` holds the library's own dated self-assessment.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

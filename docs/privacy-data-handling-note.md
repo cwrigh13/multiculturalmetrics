@@ -4,7 +4,7 @@
 
 ## Scope of data held
 
-The dashboard holds **aggregate data only**. It stores and displays counts — programs, attendance, new members — and the library's own benchmark self-assessments. It does **not** store or display personal or identifiable information about any individual.
+The dashboard holds **aggregate data only**. It stores and displays counts - programs, attendance, new members - and the library's own benchmark self-assessments. It does **not** store or display personal or identifiable information about any individual.
 
 - No names, contact details, dates of birth, or membership identifiers.
 - The optional `feedback` field holds non-identifying comments only. Any comment that could identify an individual must not be entered.

@@ -1,6 +1,6 @@
-# Build Plan — Multicultural Metrics Dashboard
+# Build Plan - Multicultural Metrics Dashboard
 
-*Status: ready to execute. A live tracker — tick each box as its "done when" check passes.*
+*Status: ready to execute. A live tracker - tick each box as its "done when" check passes.*
 
 **Build agent:** Claude Code *(swap to Cursor if preferred; the prompts are agent-neutral)*.
 **Repository:** `github.com/cwrigh13/multiculturalmetrics` *(slug kept; confirm before running)*.
@@ -10,7 +10,7 @@
 
 ---
 
-## Phase 1 — Confirm open inputs (no code yet)
+## Phase 1 - Confirm open inputs (no code yet)
 
 These block correct filter and schema definitions. Do not start coding until both are resolved in `data-dictionary.md`.
 
@@ -45,7 +45,7 @@ edit files yet.
 
 ---
 
-## Phase 2 — Scaffold
+## Phase 2 - Scaffold
 
 ### [ ] 2.1 Create the repository structure
 **Plain English:** Lay down the folders and empty files so every later step has a known place to write to, matching the Tech Stack layout.
@@ -77,7 +77,7 @@ Done when: /vendor/papaparse.min.js exists and is referenced from index.html.
 ```
 Read tech-stack.md and the PRD. Write index.html as a minimal accessible shell: set
 lang="en-AU"; include a heading; create two clearly separated, labelled landmark
-regions — one "Benchmark self-assessment" and one "Program analytics (activity data,
+regions - one "Benchmark self-assessment" and one "Program analytics (activity data,
 not benchmark scores)". Load /js/main.js as type="module" and /vendor/papaparse.min.js.
 No framework, no inline data, no styling beyond linking /css/styles.css.
 Done when: the page loads with no console errors and shows two labelled empty regions.
@@ -86,7 +86,7 @@ Done when: the page loads with no console errors and shows two labelled empty re
 
 ---
 
-## Phase 3 — Data files
+## Phase 3 - Data files
 
 ### [ ] 3.1 Create `programs.csv`
 **Plain English:** Make the activity data file with a header row exactly matching the schema and a few clearly-marked sample rows, so the parser has real structure to read.
@@ -108,7 +108,7 @@ Done when: the file matches the schema and every value sits within its allowed s
 Read data-dictionary.md and benchmark-sources-and-methodology.md. Create
 data/benchmarks.csv with the exact schema (area, level, evidence_note, assessment_date,
 assessor). Add one row per the five SLNSW areas with a level 1–5 and a brief evidence
-note. Do NOT invent numeric benchmark targets — level is a maturity judgement only.
+note. Do NOT invent numeric benchmark targets - level is a maturity judgement only.
 Use placeholder evidence notes I can replace; do not fabricate facts about the library.
 Done when: five rows exist, one per area, levels within 1–5, schema exact.
 ```
@@ -116,12 +116,12 @@ Done when: five rows exist, one per area, levels within 1–5, schema exact.
 
 ---
 
-## Phase 4 — Data and validation layer (proven in isolation)
+## Phase 4 - Data and validation layer (proven in isolation)
 
 This is the layer where the prototype's `attendance: '300'` defect is prevented. Prove it works before building any UI on it.
 
 ### [ ] 4.1 Validation/coercion module
-**Plain English:** Write the rules that turn raw CSV text into trustworthy data — numbers coerced, bad rows rejected with a clear message naming the row. Pure logic, no screen output yet.
+**Plain English:** Write the rules that turn raw CSV text into trustworthy data - numbers coerced, bad rows rejected with a clear message naming the row. Pure logic, no screen output yet.
 **Prompt (Claude Code):**
 ```
 Read data-dictionary.md, "Validation and coercion rules". Write /js/validate.js as
@@ -147,7 +147,7 @@ Done when: load returns validated rows and an error list for each file.
 **Depends on:** 4.1, 2.2. **Done when:** loading returns validated data and errors.
 
 ### [ ] 4.3 Isolation test of the validation layer
-**Plain English:** Prove the layer rejects bad data before any interface exists — specifically the exact defect the prototype shipped, an attendance value entered as text.
+**Plain English:** Prove the layer rejects bad data before any interface exists - specifically the exact defect the prototype shipped, an attendance value entered as text.
 **Prompt (Claude Code):**
 ```
 Create a temporary /js/_selftest.html that loads load.js against a small inline or
@@ -161,7 +161,7 @@ the valid row is accepted.
 
 ---
 
-## Phase 5 — Analytics module
+## Phase 5 - Analytics module
 
 ### [ ] 5.1 Summary figures
 **Plain English:** Show the four headline numbers from the validated data, guarding against dividing by zero when no programs match.
@@ -169,7 +169,7 @@ the valid row is accepted.
 ```
 Read the PRD analytics module spec. In /js/analytics.js render four summary figures
 from validated programs data: total programs, total attendance (sum), total new members
-(sum), average attendance per program (guard divide-by-zero, show "—" when zero). Plain
+(sum), average attendance per program (guard divide-by-zero, show "-" when zero). Plain
 DOM rendering, no framework. Label the module as activity data, not benchmark scores.
 Done when: the four figures compute correctly over the full sample data.
 ```
@@ -180,7 +180,7 @@ Done when: the four figures compute correctly over the full sample data.
 **Prompt (Claude Code):**
 ```
 Read the PRD analytics spec. Add filters for target community, suburb, and time period.
-Generate community and suburb options DYNAMICALLY from values present in the data — do
+Generate community and suburb options DYNAMICALLY from values present in the data - do
 NOT hardcode a list, and do NOT add special-case rules (e.g. hiding suburbs for a
 community). Filter order: community -> suburb -> period. Recompute summary figures on
 each change. Keyboard-operable controls with programmatic labels.
@@ -204,7 +204,7 @@ Done when: charts reflect the filtered data and each has a data-table equivalent
 
 ---
 
-## Phase 6 — Benchmark module
+## Phase 6 - Benchmark module
 
 ### [ ] 6.1 Current level per area
 **Plain English:** Show each of the five SLNSW areas with its latest maturity level and the evidence note explaining it, kept visually distinct from the activity numbers.
@@ -232,7 +232,7 @@ equivalent.
 
 ---
 
-## Phase 7 — Accessibility pass (WCAG 2.1 AA)
+## Phase 7 - Accessibility pass (WCAG 2.1 AA)
 
 ### [ ] 7.1 Keyboard and focus
 **Plain English:** Make sure everything works without a mouse and the focused element is always visible.
@@ -259,7 +259,7 @@ Done when: each listed criterion passes manual and axe checks.
 
 ---
 
-## Phase 8 — Manual validation
+## Phase 8 - Manual validation
 
 ### [ ] 8.1 Run the README checklist + data-current date
 **Plain English:** Walk the existing manual checklist end to end and add a visible "data current as at" date taken from the latest data row.
@@ -274,10 +274,10 @@ Done when: every README checklist item passes and the data-current date is shown
 
 ---
 
-## Phase 9 — Deploy
+## Phase 9 - Deploy
 
 ### [ ] 9.1 GitHub Pages and live verification
-**Plain English:** Turn on GitHub Pages for the repo, commit, and confirm the live site behaves like the local one — with no build step in between.
+**Plain English:** Turn on GitHub Pages for the repo, commit, and confirm the live site behaves like the local one - with no build step in between.
 **Prompt (Claude Code):**
 ```
 Configure GitHub Pages to serve this repository directly (no build, no Action, no
@@ -290,7 +290,7 @@ errors.
 
 ---
 
-## Phase 10 — Close out documentation
+## Phase 10 - Close out documentation
 
 ### [ ] 10.1 Update the changelog
 **Plain English:** Record the initial build with its real date.

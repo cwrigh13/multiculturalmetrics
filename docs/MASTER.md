@@ -1,4 +1,4 @@
-# Multicultural Metrics Dashboard — Master Document
+# Multicultural Metrics Dashboard - Master Document
 
 *Georges River Libraries. Single source of orientation for the project: what it is, where it stands, what is unresolved, and the step-by-step plan to a working product. Where a canonical document already owns a topic (PRD, data dictionary, tech stack, build plan), this points to it rather than restating it.*
 
@@ -30,11 +30,11 @@ Deliberately does not: pull live data, hold personal information, or run an AI p
 
 ## 4. Who it is for
 
-- Court (Diversity Librarian) — primary user and evaluator.
-- Management line — Team Leader Content & Discovery, Coordinator Cultural Services — act on it for resourcing and planning.
-- External stakeholders (Council, community organisations) — transparent, read-only audience.
+- Court (Diversity Librarian) - primary user and evaluator.
+- Management line - Team Leader Content & Discovery, Coordinator Cultural Services - act on it for resourcing and planning.
+- External stakeholders (Council, community organisations) - transparent, read-only audience.
 
-## 5. Locked decisions (constraints — do not reopen)
+## 5. Locked decisions (constraints - do not reopen)
 
 - Static site on GitHub Pages. No backend, database, CI beyond Pages auto-deploy, secrets, or AI feature.
 - Path A, no build: vanilla HTML, CSS, native ES modules. One vendored dependency: PapaParse in `/vendor`.
@@ -66,7 +66,7 @@ In `/docs`: PRD, data-dictionary.md (canonical schema), benchmark-sources-and-me
 
 Ordered. Each step names who acts. Build steps defer to BUILD-PLAN.md rather than duplicating it. Claude Code prompts are given where Claude Code can genuinely do the work; account, billing, and GitHub web-UI actions are manual.
 
-### Phase A — Resolve blockers (mostly off-screen work; do before/alongside the build)
+### Phase A - Resolve blockers (mostly off-screen work; do before/alongside the build)
 
 **A1. Establish baselines (Court, manual).** Run phase-0-baseline-plan.md: time one evaluation cycle, record current stakeholder access. Converts PRD §4 measures from aspirational to real. Done when: a baseline figure exists for evaluation effort and for stakeholder access.
 
@@ -76,11 +76,11 @@ Ordered. Each step names who acts. Build steps defer to BUILD-PLAN.md rather tha
 
 **A4. Do the real benchmark self-assessment (Court, using the methodology doc).** For each of the five areas, decide the level 1–5 and write the evidence note. Done when: five real assessments exist to load into benchmarks.csv.
 
-### Phase B — Environment setup (web route)
+### Phase B - Environment setup (web route)
 
 On a work PC with no local install, the route is claude.ai in the browser with the GitHub connector: Claude reads and writes the `multiculturalmetrics` repo directly, and you preview via the live GitHub Pages URL instead of a local server. Repo: https://github.com/cwrigh13/multiculturalmetrics
 
-**B1. Connect GitHub to claude.ai (Court, manual).** In claude.ai, add the GitHub connector and authorise it for the `cwrigh13` account and the `multiculturalmetrics` repo. The exact menu and steps are at https://support.claude.com — follow those rather than a remembered path. Caveat: a work-managed PC may block the OAuth authorisation; if it fails, that is IT policy, not something you did wrong, and you would need the local route (below) on a personal machine instead. Done when: claude.ai can see the `multiculturalmetrics` repo.
+**B1. Connect GitHub to claude.ai (Court, manual).** In claude.ai, add the GitHub connector and authorise it for the `cwrigh13` account and the `multiculturalmetrics` repo. The exact menu and steps are at https://support.claude.com - follow those rather than a remembered path. Caveat: a work-managed PC may block the OAuth authorisation; if it fails, that is IT policy, not something you did wrong, and you would need the local route (below) on a personal machine instead. Done when: claude.ai can see the `multiculturalmetrics` repo.
 
 **B2. Put the documentation set into the repo (Court, browser).** Through the GitHub website, create a `docs/` folder in the repo and upload the document set (Add file, then Upload files). Alternatively, once B1 is connected, ask Claude to commit them. Done when: `/docs` and its files appear in the repo on GitHub.
 
@@ -93,11 +93,11 @@ Done when: Claude lists the docs and summarises them.
 
 *Local-machine route (alternative, for a personal machine only): install Claude Code per https://docs.claude.com, then `git clone https://github.com/cwrigh13/multiculturalmetrics.git`, add the docs to `docs/`, and `git add docs/ && git commit && git push`. Use this only if the work PC blocks the connector.*
 
-### Phase C — Build (work through BUILD-PLAN.md)
+### Phase C - Build (work through BUILD-PLAN.md)
 
 Run these prompts in whichever Claude you set up in Phase B: the connected claude.ai session (web route) or Claude Code (local route). The prompts are the same. On the web route there is no local preview, so the loop is: Claude commits to the repo, GitHub Pages redeploys, you open the live URL to check the result. The agent labels below say "Claude Code"; read them as "the connected Claude" if you are on the web route.
 
-**C1. Scaffold and vendor dependency (Claude Code — BUILD-PLAN 2.1–2.3).**
+**C1. Scaffold and vendor dependency (Claude Code - BUILD-PLAN 2.1–2.3).**
 ```
 Read tech-stack.md section 8 and BUILD-PLAN.md phase 2. Create the repo structure
 (index.html, /css, /js, /vendor, /data) with no build tooling, no package.json, no
@@ -108,7 +108,7 @@ program analytics). Done when the page loads with no console errors and two labe
 regions.
 ```
 
-**C2. Create the real CSVs (Claude Code — BUILD-PLAN 3.1–3.2).**
+**C2. Create the real CSVs (Claude Code - BUILD-PLAN 3.1–3.2).**
 ```
 Read data-dictionary.md. Create data/programs.csv and data/benchmarks.csv with headers
 matching the schema EXACTLY. For programs.csv add the real program rows I provide (ask me
@@ -117,7 +117,7 @@ the community taxonomy. For benchmarks.csv add one row per the five SLNSW areas 
 real levels and evidence notes I provide. Do not invent data or numeric benchmark targets.
 ```
 
-**C3. Build and prove the validation layer in isolation (Claude Code — BUILD-PLAN 4.1–4.3).**
+**C3. Build and prove the validation layer in isolation (Claude Code - BUILD-PLAN 4.1–4.3).**
 ```
 Read data-dictionary.md validation rules and tech-stack.md. Write /js/validate.js (pure
 functions, no DOM): coerce attendance, new_members, level with Number() and reject NaN
@@ -129,7 +129,7 @@ accepted or rejected. Done when the bad attendance row is rejected with a row-id
 message and the good row is accepted. No new dependencies, no test framework.
 ```
 
-**C4. Analytics module (Claude Code — BUILD-PLAN 5.1–5.3).**
+**C4. Analytics module (Claude Code - BUILD-PLAN 5.1–5.3).**
 ```
 Read the PRD analytics spec and tech-stack.md section 5. Build /js/analytics.js:
 four summary figures (total programs, attendance, new members, average attendance per
@@ -140,7 +140,7 @@ with a numeric label on every bar and an adjacent data table. Label the module a
 data, not benchmark scores. Keyboard-operable, visible focus.
 ```
 
-**C5. Benchmark module (Claude Code — BUILD-PLAN 6.1–6.2).**
+**C5. Benchmark module (Claude Code - BUILD-PLAN 6.1–6.2).**
 ```
 Read benchmark-sources-and-methodology.md and the PRD benchmark spec. Build
 /js/benchmark.js: show the five areas, each with its current level (1–5) and evidence
@@ -149,7 +149,7 @@ as a hand-rolled SVG with a data table. Do not compute or invent numeric targets
 derive level from activity data. Render in a region clearly separate from analytics.
 ```
 
-**C6. Accessibility pass (Claude Code — BUILD-PLAN 7).**
+**C6. Accessibility pass (Claude Code - BUILD-PLAN 7).**
 ```
 Read accessibility-conformance-note.md. Make the whole interface meet WCAG 2.1 AA:
 keyboard-operable with visible focus; text and chart contrast; meaning never by colour
@@ -157,20 +157,20 @@ alone; labelled controls; data-load errors announced in text; usable at 320px wi
 horizontal scroll. Fix issues found. No new dependencies.
 ```
 
-**C7. Manual validation and data-current date (Claude Code — BUILD-PLAN 8).**
+**C7. Manual validation and data-current date (Claude Code - BUILD-PLAN 8).**
 ```
 Read README.md's manual validation checklist. Add a visible "Data current as at" date
 derived from the latest data row. Walk every checklist item and report pass/fail, fixing
 any failure.
 ```
 
-### Phase D — Deploy and close out
+### Phase D - Deploy and close out
 
 **D1. Turn on GitHub Pages (Court, manual).** In the repo on GitHub: Settings, then Pages, set the source to serve the repository (no build action). Follow the on-screen options; do not add a deploy workflow. Done when: the Pages URL serves the dashboard.
 
 **D2. Verify live (Court, manual).** Visit https://cwrigh13.github.io/multiculturalmetrics/ and confirm it loads with data and no console errors, matching local behaviour.
 
-**D3. Complete build-dependent docs (Claude Code — BUILD-PLAN 10).**
+**D3. Complete build-dependent docs (Claude Code - BUILD-PLAN 10).**
 ```
 The interface now exists. Complete these templates against the real build, inventing
 nothing: accessibility-conformance-note.md (real test results, date, tester);
@@ -178,7 +178,7 @@ staff-user-guide.md (real steps and screenshots); data-update-runbook.md (confir
 actual edit/commit tools). Update CHANGELOG.md v0.1 with today's date.
 ```
 
-**D4. First real reporting use (Court, manual).** Use the live dashboard to produce one CALD service evaluation. Compare the effort against the A1 baseline — this is what tells you whether the tool met its purpose.
+**D4. First real reporting use (Court, manual).** Use the live dashboard to produce one CALD service evaluation. Compare the effort against the A1 baseline - this is what tells you whether the tool met its purpose.
 
 ## 9. Definition of done (v1)
 

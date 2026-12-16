@@ -1,4 +1,4 @@
-# Product Requirements Document — Multicultural Metrics Dashboard
+# Product Requirements Document - Multicultural Metrics Dashboard
 
 **Georges River Libraries**
 
@@ -8,12 +8,12 @@
 
 | Field | Value |
 |---|---|
-| Document | Multicultural Metrics Dashboard — Product Requirements Document |
+| Document | Multicultural Metrics Dashboard - Product Requirements Document |
 | Type | Build specification (author is the builder) |
 | Version | 0.1 (draft) |
 | Owner | Librarian (Diversity), Georges River Libraries |
 | Reports to | Team Leader Content & Discovery → Coordinator Cultural Services |
-| Status | Draft for own use — contains open items requiring confirmation |
+| Status | Draft for own use - contains open items requiring confirmation |
 | Date | [TO VERIFY: insert date on first save] |
 
 ---
@@ -48,10 +48,10 @@ No baseline currently exists for any measure. Each metric below requires a Phase
 
 | # | Original measure | SMART restatement | Baseline required |
 |---|---|---|---|
-| 1 | Streamline evaluation | Establish current hours to compile one annual CALD service evaluation. Reduce presentation/compilation time by **[TO SET]%** within the first full reporting cycle after launch. | Yes — time current process |
-| 2 | Enhance transparency | Dashboard published and accessible to all named stakeholders (s.5) by **[TO VERIFY: date]**; record number of distinct stakeholder accesses per quarter. | Yes — current access is effectively zero |
-| 3 | Drive improvement | At least one documented service-improvement action arising from a benchmark gap, per reporting cycle. | No — countable from launch |
-| 4 | Support strategic planning | Benchmark and analytics data cited in at least one Cultural Services planning or Council reporting document per year. | No — countable from launch |
+| 1 | Streamline evaluation | Establish current hours to compile one annual CALD service evaluation. Reduce presentation/compilation time by **[TO SET]%** within the first full reporting cycle after launch. | Yes - time current process |
+| 2 | Enhance transparency | Dashboard published and accessible to all named stakeholders (s.5) by **[TO VERIFY: date]**; record number of distinct stakeholder accesses per quarter. | Yes - current access is effectively zero |
+| 3 | Drive improvement | At least one documented service-improvement action arising from a benchmark gap, per reporting cycle. | No - countable from launch |
+| 4 | Support strategic planning | Benchmark and analytics data cited in at least one Cultural Services planning or Council reporting document per year. | No - countable from launch |
 
 Metrics 1 and 2 cannot be made fully SMART until baselines are set in Phase 0. Metrics 3 and 4 are measurable from launch.
 
@@ -89,7 +89,7 @@ Metrics 1 and 2 cannot be made fully SMART until baselines are set in Phase 0. M
 - Display program analytics: total programs, total attendance, average attendance per program, for the current filter selection.
 - Filter analytics by target community, suburb, and time period.
 - Clearly separate the benchmark module from the analytics module in the interface, with the analytics layer labelled as activity data, not benchmark scores.
-- Meet WCAG 2.1 AA [confirm council mandate — s.11].
+- Meet WCAG 2.1 AA [confirm council mandate - s.11].
 
 **Should**
 - Show benchmark maturity-level history over time per area (from dated rows in the benchmark CSV).
@@ -136,7 +136,7 @@ Levels: 1 Entry, 2 Improving, 3 Average, 4 Enhanced, 5 Exemplary.
 **Summary values** (recomputed on each filter change, over the filtered set):
 - Total programs = count of rows
 - Total attendance = sum of `attendance`
-- Average attendance per program = total attendance ÷ total programs (guard against division by zero; display "—" when zero programs)
+- Average attendance per program = total attendance ÷ total programs (guard against division by zero; display "-" when zero programs)
 
 New members are not shown as a summary figure. The `new_members` column is still collected in `programs.csv` and validated as before, but new-member data is not recorded at program level, so a total would read 0 and mislead.
 
@@ -152,12 +152,12 @@ New members are not shown as a summary figure. The `new_members` column is still
 |---|---|---|---|
 | `date` | date | `YYYY-MM-DD` | Yes |
 | `program_name` | string | free text | Yes |
-| `program_type` | string (enum) | e.g. ESL Class, Cultural Celebration, Storytime, Digital Literacy, Settlement Info, Book Club, Cultural Workshop — [confirm final list] | Yes |
+| `program_type` | string (enum) | e.g. ESL Class, Cultural Celebration, Storytime, Digital Literacy, Settlement Info, Book Club, Cultural Workshop - [confirm final list] | Yes |
 | `target_community` | string (enum) | Mandarin; Cantonese; Nepali; Greek; Arabic; Italian; All CALD communities (Italian added for active Italian-community programming; see `data-dictionary.md`) | Yes |
 | `language_used` | string (enum) | English; Multilingual; Mandarin; Cantonese; Nepali; Greek; Arabic. Leave blank if not recorded; a non-blank value must be one of these. | No (program-level language is not always recorded) |
 | `attendance` | integer ≥ 0 | numeric only | Yes |
 | `new_members` | integer ≥ 0 | numeric only | Yes |
-| `suburb` | string (enum) | Hurstville, Kogarah, Penshurst, South Hurstville, Oatley — [confirm] | Yes |
+| `suburb` | string (enum) | Hurstville, Kogarah, Penshurst, South Hurstville, Oatley - [confirm] | Yes |
 | `feedback` | string | free text, non-identifying only | No |
 
 ### `benchmarks.csv`
@@ -176,8 +176,8 @@ New members are not shown as a summary figure. The `new_members` column is still
 - Validate `level` is an integer 1–5.
 - Trim whitespace on enums; reject values outside the allowed set with a clear message naming the offending row.
 
-### Community taxonomy — open item
-The prototype split Chinese-language speakers across two uncontrolled labels (`Chinese` and `Mandarin`), making the largest local CALD group unfilterable as one. Define a single controlled taxonomy before populating data. **[TO CONFIRM: basis — language spoken at home, or service-target group — and the final category list.]**
+### Community taxonomy - open item
+The prototype split Chinese-language speakers across two uncontrolled labels (`Chinese` and `Mandarin`), making the largest local CALD group unfilterable as one. Define a single controlled taxonomy before populating data. **[TO CONFIRM: basis - language spoken at home, or service-target group - and the final category list.]**
 
 ### Edit-and-commit workflow
 1. Edit the relevant CSV in a spreadsheet application.
@@ -212,9 +212,9 @@ A separate runbook should document this for any successor. **[TO VERIFY: who els
 1. Final community taxonomy and its basis (s.10).
 2. Final enum lists for `program_type`, `language_used`, `suburb`.
 3. Confirmed local figures, each with source:
-   - CALD population proportion — [TO VERIFY: ABS Census 2021, Georges River LGA, language spoken at home]
-   - LOTE collection size — [TO VERIFY: Spydus collection report]
-   - Specialist multicultural staffing FTE — [TO VERIFY: council workforce data]
+   - CALD population proportion - [TO VERIFY: ABS Census 2021, Georges River LGA, language spoken at home]
+   - LOTE collection size - [TO VERIFY: Spydus collection report]
+   - Specialist multicultural staffing FTE - [TO VERIFY: council workforce data]
 4. Whether ALIA and IFLA standards are in scope for v1 or deferred (currently [TO SOURCE]).
 5. Council accessibility and records-management mandates (s.11).
 6. Whether anyone other than the author will maintain the tool (sets runbook depth).
@@ -236,9 +236,9 @@ A separate runbook should document this for any successor. **[TO VERIFY: who els
 
 ## 15. Phased delivery
 
-- **Phase 0 — Establish foundations.** Measure baselines (evaluation effort, current stakeholder access). Source or formally defer ALIA/IFLA. Confirm local figures and taxonomy. Output: baselines documented; data definitions locked.
-- **Phase 1 — Build core.** Benchmark module and analytics module on committed CSVs, with validation, filters, and accessibility. Output: working dashboard on the confirmed data model.
-- **Phase 2 — Enhance.** Benchmark history visualisation, export/print, ALIA/IFLA layer if sourced.
+- **Phase 0 - Establish foundations.** Measure baselines (evaluation effort, current stakeholder access). Source or formally defer ALIA/IFLA. Confirm local figures and taxonomy. Output: baselines documented; data definitions locked.
+- **Phase 1 - Build core.** Benchmark module and analytics module on committed CSVs, with validation, filters, and accessibility. Output: working dashboard on the confirmed data model.
+- **Phase 2 - Enhance.** Benchmark history visualisation, export/print, ALIA/IFLA layer if sourced.
 - **Future (out of v1).** Any live-data or AI capability, contingent on a non-static hosting decision.
 
 ---
