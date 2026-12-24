@@ -61,6 +61,10 @@ PRD, Benchmark Sources & Methodology, Data Dictionary, Data Update Runbook, Phas
 
 `data/programs.csv` contains sample rows, each marked "SAMPLE". `data/benchmarks.csv` holds the library's own dated self-assessment.
 
+## Author
+
+Built by [Court Laszlo Wright](https://www.cwrigh13.com/).
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).

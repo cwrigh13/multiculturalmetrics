@@ -525,3 +525,16 @@ main > section > h2 {
 .benchmark-area .data-table td {
   padding: 0.25rem 0.35rem;
 }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: var(--space);
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--colour-muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
